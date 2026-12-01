@@ -1,0 +1,747 @@
+{
+  "contract": {
+    "deposit": {
+      "freezable": 500,
+      "verified": true
+    },
+    "threshold": 0.25
+  },
+  "contract_id": "demo_contract",
+  "counts": {
+    "disputes": 0,
+    "incomplete": 0,
+    "physical_items": 5,
+    "readable_items": 5,
+    "receipts": 6
+  },
+  "deduction": null,
+  "items": [
+    {
+      "asserted_presses": [
+        "甲"
+      ],
+      "candidates": [
+        "甲"
+      ],
+      "cell_evidence": [
+        {
+          "cell": "0,0",
+          "diffs": [
+            2,
+            14,
+            2
+          ],
+          "expected": [
+            180,
+            60,
+            60
+          ],
+          "observed": [
+            182,
+            74,
+            62
+          ],
+          "rect": [
+            10,
+            10,
+            22,
+            22
+          ],
+          "status": "defect",
+          "tol": 6,
+          "worst": 14
+        },
+        {
+          "cell": "0,1",
+          "diffs": [
+            2,
+            2,
+            2
+          ],
+          "expected": [
+            60,
+            160,
+            80
+          ],
+          "observed": [
+            62,
+            162,
+            82
+          ],
+          "rect": [
+            26,
+            10,
+            38,
+            22
+          ],
+          "status": "pass",
+          "tol": 6,
+          "worst": 2
+        },
+        {
+          "cell": "1,0",
+          "diffs": [
+            2,
+            2,
+            2
+          ],
+          "expected": [
+            70,
+            70,
+            190
+          ],
+          "observed": [
+            72,
+            72,
+            192
+          ],
+          "rect": [
+            10,
+            26,
+            22,
+            38
+          ],
+          "status": "pass",
+          "tol": 6,
+          "worst": 2
+        },
+        {
+          "cell": "1,1",
+          "diffs": [
+            2,
+            2,
+            2
+          ],
+          "expected": [
+            200,
+            200,
+            60
+          ],
+          "observed": [
+            202,
+            202,
+            62
+          ],
+          "rect": [
+            26,
+            26,
+            38,
+            38
+          ],
+          "status": "pass",
+          "tol": 6,
+          "worst": 2
+        }
+      ],
+      "determined": true,
+      "paper_class": "薄",
+      "physical_id": "pA_thin",
+      "reading": "defect",
+      "receipts": [
+        "r_pA_thin_1"
+      ]
+    },
+    {
+      "asserted_presses": [
+        "甲"
+      ],
+      "candidates": [
+        "甲"
+      ],
+      "cell_evidence": [
+        {
+          "cell": "0,0",
+          "diffs": [
+            5,
+            5,
+            5
+          ],
+          "expected": [
+            120,
+            120,
+            120
+          ],
+          "observed": [
+            125,
+            125,
+            125
+          ],
+          "rect": [
+            8,
+            8,
+            24,
+            24
+          ],
+          "status": "pass",
+          "tol": 8,
+          "worst": 5
+        },
+        {
+          "cell": "0,1",
+          "diffs": [
+            5,
+            5,
+            5
+          ],
+          "expected": [
+            90,
+            150,
+            210
+          ],
+          "observed": [
+            95,
+            155,
+            215
+          ],
+          "rect": [
+            30,
+            8,
+            46,
+            24
+          ],
+          "status": "pass",
+          "tol": 8,
+          "worst": 5
+        },
+        {
+          "cell": "1,0",
+          "diffs": [
+            5,
+            5,
+            5
+          ],
+          "expected": [
+            210,
+            120,
+            60
+          ],
+          "observed": [
+            215,
+            125,
+            65
+          ],
+          "rect": [
+            8,
+            30,
+            24,
+            46
+          ],
+          "status": "pass",
+          "tol": 8,
+          "worst": 5
+        }
+      ],
+      "determined": true,
+      "paper_class": "厚",
+      "physical_id": "pA_thick",
+      "reading": "pass",
+      "receipts": [
+        "r_pA_thick_2"
+      ]
+    },
+    {
+      "asserted_presses": [
+        "乙"
+      ],
+      "candidates": [
+        "乙"
+      ],
+      "cell_evidence": [
+        {
+          "cell": "0,0",
+          "diffs": [
+            5,
+            5,
+            5
+          ],
+          "expected": [
+            180,
+            60,
+            60
+          ],
+          "observed": [
+            185,
+            65,
+            65
+          ],
+          "rect": [
+            10,
+            10,
+            22,
+            22
+          ],
+          "status": "pass",
+          "tol": 6,
+          "worst": 5
+        },
+        {
+          "cell": "0,1",
+          "diffs": [
+            5,
+            5,
+            5
+          ],
+          "expected": [
+            60,
+            160,
+            80
+          ],
+          "observed": [
+            65,
+            165,
+            85
+          ],
+          "rect": [
+            26,
+            10,
+            38,
+            22
+          ],
+          "status": "pass",
+          "tol": 6,
+          "worst": 5
+        },
+        {
+          "cell": "1,0",
+          "diffs": [
+            5,
+            5,
+            5
+          ],
+          "expected": [
+            70,
+            70,
+            190
+          ],
+          "observed": [
+            75,
+            75,
+            195
+          ],
+          "rect": [
+            10,
+            26,
+            22,
+            38
+          ],
+          "status": "pass",
+          "tol": 6,
+          "worst": 5
+        },
+        {
+          "cell": "1,1",
+          "diffs": [
+            5,
+            5,
+            5
+          ],
+          "expected": [
+            200,
+            200,
+            60
+          ],
+          "observed": [
+            205,
+            205,
+            65
+          ],
+          "rect": [
+            26,
+            26,
+            38,
+            38
+          ],
+          "status": "pass",
+          "tol": 6,
+          "worst": 5
+        }
+      ],
+      "determined": true,
+      "paper_class": "薄",
+      "physical_id": "pB_thin",
+      "reading": "pass",
+      "receipts": [
+        "r_pB_thin_3",
+        "r_pB_thin_6"
+      ]
+    },
+    {
+      "asserted_presses": [
+        "乙"
+      ],
+      "candidates": [
+        "乙"
+      ],
+      "cell_evidence": [
+        {
+          "cell": "0,0",
+          "diffs": [
+            1,
+            1,
+            1
+          ],
+          "expected": [
+            120,
+            120,
+            120
+          ],
+          "observed": [
+            121,
+            121,
+            121
+          ],
+          "rect": [
+            8,
+            8,
+            24,
+            24
+          ],
+          "status": "pass",
+          "tol": 8,
+          "worst": 1
+        },
+        {
+          "cell": "0,1",
+          "diffs": [
+            1,
+            1,
+            1
+          ],
+          "expected": [
+            90,
+            150,
+            210
+          ],
+          "observed": [
+            91,
+            151,
+            211
+          ],
+          "rect": [
+            30,
+            8,
+            46,
+            24
+          ],
+          "status": "pass",
+          "tol": 8,
+          "worst": 1
+        },
+        {
+          "cell": "1,0",
+          "diffs": [
+            1,
+            1,
+            1
+          ],
+          "expected": [
+            210,
+            120,
+            60
+          ],
+          "observed": [
+            211,
+            121,
+            61
+          ],
+          "rect": [
+            8,
+            30,
+            24,
+            46
+          ],
+          "status": "pass",
+          "tol": 8,
+          "worst": 1
+        }
+      ],
+      "determined": true,
+      "paper_class": "厚",
+      "physical_id": "pB_thick",
+      "reading": "pass",
+      "receipts": [
+        "r_pB_thick_4"
+      ]
+    },
+    {
+      "asserted_presses": [],
+      "candidates": [
+        "甲",
+        "乙"
+      ],
+      "cell_evidence": [
+        {
+          "cell": "0,0",
+          "diffs": [
+            2,
+            2,
+            13
+          ],
+          "expected": [
+            180,
+            60,
+            60
+          ],
+          "observed": [
+            182,
+            62,
+            73
+          ],
+          "rect": [
+            10,
+            10,
+            22,
+            22
+          ],
+          "status": "defect",
+          "tol": 6,
+          "worst": 13
+        },
+        {
+          "cell": "0,1",
+          "diffs": [
+            2,
+            2,
+            2
+          ],
+          "expected": [
+            60,
+            160,
+            80
+          ],
+          "observed": [
+            62,
+            162,
+            82
+          ],
+          "rect": [
+            26,
+            10,
+            38,
+            22
+          ],
+          "status": "pass",
+          "tol": 6,
+          "worst": 2
+        },
+        {
+          "cell": "1,0",
+          "diffs": [
+            2,
+            2,
+            2
+          ],
+          "expected": [
+            70,
+            70,
+            190
+          ],
+          "observed": [
+            72,
+            72,
+            192
+          ],
+          "rect": [
+            10,
+            26,
+            22,
+            38
+          ],
+          "status": "pass",
+          "tol": 6,
+          "worst": 2
+        },
+        {
+          "cell": "1,1",
+          "diffs": [
+            2,
+            2,
+            2
+          ],
+          "expected": [
+            200,
+            200,
+            60
+          ],
+          "observed": [
+            202,
+            202,
+            62
+          ],
+          "rect": [
+            26,
+            26,
+            38,
+            38
+          ],
+          "status": "pass",
+          "tol": 6,
+          "worst": 2
+        }
+      ],
+      "determined": false,
+      "paper_class": "薄",
+      "physical_id": "pU_thin",
+      "reading": "defect",
+      "receipts": [
+        "r_pU_thin_5"
+      ]
+    }
+  ],
+  "order_id": "demo_order",
+  "overall_raw": {
+    "乙": {
+      "defective": 0,
+      "inspected": 2,
+      "rate": {
+        "fraction": "0/1",
+        "value": 0.0
+      }
+    },
+    "甲": {
+      "defective": 1,
+      "inspected": 2,
+      "rate": {
+        "fraction": "1/2",
+        "value": 0.5
+      }
+    }
+  },
+  "reason": "差值下界 1/4 未严格高过扣款门槛 0.25 (lower bound not strictly above threshold)",
+  "standard_rate": {
+    "delta_definition": "rate(甲) - rate(乙)",
+    "lower": {
+      "fraction": "1/4",
+      "value": 0.25
+    },
+    "lower_witness": {
+      "assignment": {
+        "pU_thin": "乙"
+      },
+      "delta": {
+        "fraction": "1/4",
+        "value": 0.25
+      },
+      "per_class": {
+        "乙": {
+          "厚": {
+            "defective": 0,
+            "inspected": 1,
+            "ratio": {
+              "fraction": "0/1",
+              "value": 0.0
+            }
+          },
+          "薄": {
+            "defective": 1,
+            "inspected": 2,
+            "ratio": {
+              "fraction": "1/2",
+              "value": 0.5
+            }
+          }
+        },
+        "甲": {
+          "厚": {
+            "defective": 0,
+            "inspected": 1,
+            "ratio": {
+              "fraction": "0/1",
+              "value": 0.0
+            }
+          },
+          "薄": {
+            "defective": 1,
+            "inspected": 1,
+            "ratio": {
+              "fraction": "1/1",
+              "value": 1.0
+            }
+          }
+        }
+      },
+      "rates": {
+        "乙": {
+          "fraction": "1/4",
+          "value": 0.25
+        },
+        "甲": {
+          "fraction": "1/2",
+          "value": 0.5
+        }
+      }
+    },
+    "n_assignments": 2,
+    "n_undetermined": 1,
+    "upper": {
+      "fraction": "1/2",
+      "value": 0.5
+    },
+    "upper_witness": {
+      "assignment": {
+        "pU_thin": "甲"
+      },
+      "delta": {
+        "fraction": "1/2",
+        "value": 0.5
+      },
+      "per_class": {
+        "乙": {
+          "厚": {
+            "defective": 0,
+            "inspected": 1,
+            "ratio": {
+              "fraction": "0/1",
+              "value": 0.0
+            }
+          },
+          "薄": {
+            "defective": 0,
+            "inspected": 1,
+            "ratio": {
+              "fraction": "0/1",
+              "value": 0.0
+            }
+          }
+        },
+        "甲": {
+          "厚": {
+            "defective": 0,
+            "inspected": 1,
+            "ratio": {
+              "fraction": "0/1",
+              "value": 0.0
+            }
+          },
+          "薄": {
+            "defective": 2,
+            "inspected": 2,
+            "ratio": {
+              "fraction": "1/1",
+              "value": 1.0
+            }
+          }
+        }
+      },
+      "rates": {
+        "乙": {
+          "fraction": "0/1",
+          "value": 0.0
+        },
+        "甲": {
+          "fraction": "1/2",
+          "value": 0.5
+        }
+      }
+    }
+  },
+  "status": "release",
+  "universe": [
+    "甲",
+    "乙"
+  ],
+  "weights": {
+    "厚": 1,
+    "薄": 1
+  }
+}

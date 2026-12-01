@@ -1,0 +1,185 @@
+{
+  "_photo_base": "out/warranty_demo",
+  "cards": {
+    "card_thick": {
+      "card_id": "card_thick",
+      "cells": [
+        {
+          "cell": "0,0",
+          "expected": [
+            120,
+            120,
+            120
+          ],
+          "rect": [
+            8,
+            8,
+            24,
+            24
+          ]
+        },
+        {
+          "cell": "0,1",
+          "expected": [
+            90,
+            150,
+            210
+          ],
+          "rect": [
+            30,
+            8,
+            46,
+            24
+          ]
+        },
+        {
+          "cell": "1,0",
+          "expected": [
+            210,
+            120,
+            60
+          ],
+          "rect": [
+            8,
+            30,
+            24,
+            46
+          ]
+        }
+      ],
+      "default_tol": 8,
+      "paper_class": "厚"
+    },
+    "card_thin": {
+      "card_id": "card_thin",
+      "cells": [
+        {
+          "cell": "0,0",
+          "expected": [
+            180,
+            60,
+            60
+          ],
+          "rect": [
+            10,
+            10,
+            22,
+            22
+          ]
+        },
+        {
+          "cell": "0,1",
+          "expected": [
+            60,
+            160,
+            80
+          ],
+          "rect": [
+            26,
+            10,
+            38,
+            22
+          ]
+        },
+        {
+          "cell": "1,0",
+          "expected": [
+            70,
+            70,
+            190
+          ],
+          "rect": [
+            10,
+            26,
+            22,
+            38
+          ]
+        },
+        {
+          "cell": "1,1",
+          "expected": [
+            200,
+            200,
+            60
+          ],
+          "rect": [
+            26,
+            26,
+            38,
+            38
+          ]
+        }
+      ],
+      "default_tol": 6,
+      "paper_class": "薄"
+    }
+  },
+  "contract": {
+    "contract_id": "demo_contract",
+    "deduction_per_unit": 400,
+    "deposit": {
+      "freezable": 500,
+      "verified": true
+    },
+    "threshold": 0.25
+  },
+  "order_id": "demo_order",
+  "receipts": [
+    {
+      "card_id": "card_thin",
+      "paper_class": "薄",
+      "photo": "photos/r_pA_thin_1.png",
+      "physical_id": "pA_thin",
+      "press_receipt": "甲",
+      "receipt_id": "r_pA_thin_1"
+    },
+    {
+      "card_id": "card_thick",
+      "paper_class": "厚",
+      "photo": "photos/r_pA_thick_2.png",
+      "physical_id": "pA_thick",
+      "press_receipt": "甲",
+      "receipt_id": "r_pA_thick_2"
+    },
+    {
+      "card_id": "card_thin",
+      "paper_class": "薄",
+      "photo": "photos/r_pB_thin_3.png",
+      "physical_id": "pB_thin",
+      "press_receipt": "乙",
+      "receipt_id": "r_pB_thin_3"
+    },
+    {
+      "card_id": "card_thick",
+      "paper_class": "厚",
+      "photo": "photos/r_pB_thick_4.png",
+      "physical_id": "pB_thick",
+      "press_receipt": "乙",
+      "receipt_id": "r_pB_thick_4"
+    },
+    {
+      "card_id": "card_thin",
+      "paper_class": "薄",
+      "photo": "photos/r_pU_thin_5.png",
+      "physical_id": "pU_thin",
+      "press_receipt": null,
+      "receipt_id": "r_pU_thin_5"
+    },
+    {
+      "card_id": "card_thin",
+      "paper_class": "薄",
+      "photo": "photos/r_pB_thin_6.png",
+      "physical_id": "pB_thin",
+      "press_receipt": "乙",
+      "receipt_id": "r_pB_thin_6"
+    }
+  ],
+  "universe": [
+    "甲",
+    "乙"
+  ],
+  "weights": {
+    "厚": 1,
+    "薄": 1
+  }
+}

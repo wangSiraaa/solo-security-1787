@@ -142,6 +142,66 @@ python3 issued.py --out out/reissue --spec spec_reissue.json --editions 0,1,2,3
 * The demo plate is 1248×992 px; editions are generated deterministically from a
   fixed publisher seed, so re-runs are reproducible.
 
+## 质保结案 / Warranty adjudication (质保窗口)
+
+A separate layer, `warranty.py` + `platedoc/warranty.py`, settles the quality
+guarantee between two printing shops 甲 / 乙. It is independent of the edition
+verifier above (the catalogue + platemaking credentials already limit this
+batch's sources to 甲/乙).
+
+```bash
+python3 warranty.py demo --out out/warranty_demo   # audited figures + adversarial
+python3 warranty.py run --order order.json --out out/warranty
+python3 test_warranty.py                            # 39 self-checks
+```
+
+### Rules implemented
+
+* **Read from pixels, never copy a label.** A *test card* names the photo's
+  local cell coordinates, each cell's expected RGB and a tolerance. A sheet is
+  a defect iff **any** specified cell, **any** channel, exceeds the tolerance
+  (diff == tol still qualifies). All in-bounds -> qualified. An unreadable
+  specified cell, a missing photo, or a photo that does not fit the card
+  (paper-class / size mismatch) -> **缺证**. A receipt carrying a copied
+  `有疵` label is rejected outright.
+* **Materials first.** Missing on-site sample, missing paper class, or missing
+  defect reading -> `materials_incomplete` (材料不齐), before any scoring.
+* **One sheet, one count.** Re-shots sharing a `physical_id` count once;
+  disagreeing re-shots become a dispute (争议单).
+* **Attribution.** Issuance slip / photo evidence confirms a shop; otherwise
+  the candidate shops consistent with what is seen are kept. A source outside
+  the limited universe -> `no_compatible_source` dispute sheet. One shop per
+  physical sheet, fixed across the whole batch.
+* **Standard rate.** With positive-integer class weights, a shop's rate is the
+  weight-averaged mean of its per-class `defective / really-inspected` ratios.
+  Warranty settles on `rate(甲) − rate(乙)`, in exact `Fraction` arithmetic.
+* **Bounds + witnesses.** For undetermined sheets, the CLI reports the exact
+  achievable `[lower, upper]` of the delta over all feasible single-shop
+  assignments, each with a witness assignment. If a legal attribution can
+  leave a shop with **no** sample in a weighted class -> `hang` (挂起).
+* **Deduction gate.** Record a provisional 暂扣 against 甲 only when the lower
+  bound is **strictly** above the contract threshold **and** the order has a
+  verified freezable deposit. Otherwise `release`. No compatible source ->
+  `dispute`.
+
+### The audited example (reproduced exactly)
+
+Half thin / half thick, weights `{薄:1, 厚:1}`:
+
+| shop | 薄 (defect/insp) | 厚 (defect/insp) | raw total | standard rate |
+|---|---|---|---|---|
+| 甲 | 8/10 | 0/2 | 2/3 | **2/5** |
+| 乙 | 2/2 | 1/10 | 1/4 | **11/20** |
+
+Raw total 甲 (2/3) is higher than 乙 (1/4), yet the standard delta is
+`2/5 − 11/20 = −3/20`, so no deduction follows from a positive threshold.
+Other checks in the suite: 甲 two defects vs 乙 two passes at threshold 1/2
+-> 暂扣; making 甲's thin sheet an undetermined 两坊 item -> **hang**; with full
+evidence back and a threshold raised to exactly the delta (1) -> **release**
+(strict inequality). The demo also feeds an *unfamiliar* photo, a *same-sheet
+re-shot* (de-duped), and a *new procurement contract* (re-weights the same
+evidence) through the window.
+
 ## Files
 
 ```
@@ -157,10 +217,13 @@ platedoc/
   verifylib.py   analysis engine (attribution / localisation / anti-guess)
   transforms.py  crop / 90° rotate / nearest-neighbour scale / bit merge
   iohelp.py      JSON/dir helpers + protected-colour guard
+  warranty.py    ← 质保结案 engine (cards, evidence, attribution, bounds, gate)
 issued.py        ← 发行制样 entry point
 verify.py        ← 证据复核 entry point
+warranty.py      ← 质保窗口 entry point (run / demo)
 framer.py          装帧师 helper (cuts pieces + swap sheet)
 run_scenario.py    full demonstrator
 test_platedoc.py   test suite (24 checks)
+test_warranty.py   warranty suite (39 checks)
 spec_default.json / spec_reissue.json   publication specs
 ```
